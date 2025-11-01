@@ -98,6 +98,7 @@ sudo dnf install \
     lynx \
     mako \
     man-pages \
+    mate-polkit \
     mesa-dri-drivers \
     microcode_ctl \
     mozilla-ublock-origin \
@@ -116,7 +117,6 @@ sudo dnf install \
     newsboat \
     nicotine+ \
     nmap \
-    notmuch-mutt \
     nyancat \
     pandoc \
     papirus-icon-theme-dark \
@@ -134,7 +134,6 @@ sudo dnf install \
     playerctl \
     plocate \
     podman \
-    polkit-gnome \
     pv \
     qgnomeplatform-qt5 \
     qgnomeplatform-qt6 \
@@ -177,7 +176,7 @@ sudo dnf install \
     words \
     wshowkeys \
     xarchiver \
-    youtube-dl \
+    yt-dlp \
     zathura-pdf-mupdf \
     zip
 
