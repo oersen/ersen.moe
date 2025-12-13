@@ -8,21 +8,21 @@ mkdir -pm 0700 \
     "${XDG_STATE_HOME:-"$HOME/.local/state"}/mpd" \
     "${XDG_STATE_HOME:-"$HOME/.local/state"}/vim"
 
-dotfiles="${XDG_DATA_HOME:-"$HOME/.local/share"}/dotfiles"
-
-mkdir -pm 0700 "$dotfiles" \
-    && git clone --bare "https://github.com/oersen/dotfiles.git" "$dotfiles" \
-    && git --git-dir="$dotfiles" --work-tree="$HOME" checkout -f master
-
 case "$SHELL" in
     *"termux"* )
         pkg upgrade
-        apt autoremove
+        apt autoremove --purge
 
         pkg install \
-            bash-completion exiv2 fzf git jq man ncurses-utils vim \
-            cmatrix cowsay figlet fortune neofetch nyancat sl \
-            curl dnsutils iproute2 nmap openssh openssl-tool whois
+            bash-completion git man ncurses-utils vim \
+            cmatrix cowsay figlet fortune sl openssl-tool \
+            curl dnsutils iproute2 nmap openssh whois
+
+        dotfiles="${XDG_DATA_HOME:-"$HOME/.local/share"}/dotfiles"
+
+        mkdir -pm 0700 "$dotfiles" \
+            && git clone --bare "https://github.com/oersen/dotfiles.git" "$dotfiles" \
+            && git --git-dir="$dotfiles" --work-tree="$HOME" checkout -f master
 
         exit
         ;;
@@ -40,21 +40,14 @@ sudo dnf install \
     https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-"$(rpm -E %fedora)".noarch.rpm \
     https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-"$(rpm -E %fedora)".noarch.rpm
 
-pretty_print "install necessary packages"
+pretty_print "install additional packages"
 sudo dnf install \
-    @c-development \
-    @libreoffice \
-    @networkmanager-submodules \
-    @printing \
-    abook \
     android-tools \
     aria2 \
     asciiquarium \
     atool \
-    avahi-tools \
     awesome-vim-colorschemes \
     bash-completion \
-    bind-utils \
     blueman \
     boxes \
     brightnessctl \
@@ -63,6 +56,7 @@ sudo dnf install \
     cifs-utils \
     cmatrix \
     cowsay \
+    cups \
     dbus-tools \
     default-fonts \
     dnscrypt-proxy \
@@ -83,12 +77,13 @@ sudo dnf install \
     gvfs-smb \
     highlight \
     igt-gpu-tools \
-    ImageMagick \
     imv \
     irssi \
-    isync \
     iwlwifi-dvm-firmware \
-    jq \
+    libreoffice-calc \
+    libreoffice-draw \
+    libreoffice-impress \
+    libreoffice-writer \
     libsixel-utils \
     libva-intel-driver \
     libva-utils \
@@ -99,7 +94,6 @@ sudo dnf install \
     mako \
     man-pages \
     mate-polkit \
-    mesa-dri-drivers \
     microcode_ctl \
     mozilla-ublock-origin \
     mpc \
@@ -107,18 +101,16 @@ sudo dnf install \
     mpv \
     msmtp \
     mtr \
-    mutt \
     ncdu \
     ncmpcpp \
     network-manager-applet \
+    NetworkManager-bluetooth \
     NetworkManager-openconnect-gnome \
     NetworkManager-openvpn-gnome \
-    NetworkManager-tui \
+    NetworkManager-wifi \
     newsboat \
-    nicotine+ \
     nmap \
-    nyancat \
-    pandoc \
+    pandoc-cli \
     papirus-icon-theme-dark \
     parallel \
     pass \
@@ -133,36 +125,27 @@ sudo dnf install \
     pipewire-pulseaudio \
     playerctl \
     plocate \
-    podman \
     pv \
-    qgnomeplatform-qt5 \
-    qgnomeplatform-qt6 \
     ranger \
     rng-tools \
     rsync \
     screen \
     ShellCheck \
-    simple-scan \
     sl \
     smartmontools \
     swappy \
     sway \
     swayidle \
     swaylock \
-    symlinks \
     tcpdump \
     tmux \
-    torbrowser-launcher \
     translate-shell \
     transmission-daemon \
-    tuned-gtk \
     udiskie \
     unrar \
-    urlview \
     usbutils \
     util-linux \
     vim-enhanced \
-    vim-perl-support \
     vim-X11 \
     waybar \
     wdisplays \
@@ -180,7 +163,7 @@ sudo dnf install \
     zathura-pdf-mupdf \
     zip
 
-pretty_print "upgrade all packages"
+pretty_print "update all packages"
 sudo dnf upgrade
 sudo dnf autoremove
 
