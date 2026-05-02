@@ -42,6 +42,7 @@ sudo dnf install \
 
 pretty_print "install additional packages"
 sudo dnf install \
+    adw-gtk3-theme \
     android-tools \
     aria2 \
     asciiquarium \
@@ -71,7 +72,6 @@ sudo dnf install \
     fzf \
     galculator \
     git \
-    gnome-themes-extra \
     grimshot \
     gvfs-mtp \
     gvfs-smb \
