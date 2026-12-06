@@ -47,12 +47,10 @@ sudo dnf install \
     aria2 \
     asciiquarium \
     atool \
-    awesome-vim-colorschemes \
     bash-completion \
     blueman \
     boxes \
     brightnessctl \
-    bsd-games \
     calcurse \
     cifs-utils \
     cmatrix \
@@ -69,7 +67,6 @@ sudo dnf install \
     firefox \
     foot \
     fortune-mod \
-    fzf \
     galculator \
     git \
     grimshot \
